@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: Springboot-rest-docker-k8s-service
+spec:
+  selector:
+    app: Springboot-rest-docker-k8s
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: LoadBalancer # use NodePort for minikube or clusters without LB

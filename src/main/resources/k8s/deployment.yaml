@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: Springboot-rest-docker-k8s-deployment
+  labels:
+    app: Springboot-rest-docker-k8s
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: Springboot-rest-docker-k8s
+  template:
+    metadata:
+      labels:
+        app: Springboot-rest-docker-k8s
+    spec:
+      containers:
+      - name: Springboot-rest-docker-k8s
+        image: YOUR_DOCKERHUB_USERNAME/Springboot-rest-docker-k8s-0.0.1-SNAPSHOT
+        ports:
+          - containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /actuator/health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /actuator/health
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 20
